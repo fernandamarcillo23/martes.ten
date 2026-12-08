@@ -18,7 +18,7 @@ jobs:
           python-version: '3.14'
       - run: python -m pip install -r requirements.txt
       - run: python -m pytest -v
-//Bloque de pruebas  automatizadas //
+      # Bloque de pruebas automatizadas
       - name: Construir imagen de docker
         run: docker build -t ghcr.io/fernandamarcillo23/ci-cd-cuarto-a:1.0.0 .
 
