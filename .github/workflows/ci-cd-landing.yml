@@ -20,7 +20,7 @@ jobs:
       - run: python -m pytest -v
       # Bloque de pruebas automatizadas
       - name: Construir imagen de docker
-        run: docker build -t ghcr.io/fernandamarcillo23/martes.ten:1.0.0 .
+        run: docker build --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" -t ghcr.io/fernandamarcillo23/martes.ten:1.0.0 .
 
       - name: Login en GHCR
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
